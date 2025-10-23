@@ -23,6 +23,7 @@ public class Hand {
     // the value of each card - and adds up all values
     public int getValue() {
         int value = 0;
+        int valueBust = 0;
 
         for (Card card : cards) {
             card.flip(); // turn the card over to see the value
@@ -30,6 +31,22 @@ public class Hand {
             card.flip(); // hide the card again
         }
 
+        if (value > 21) {
+            for (Card card : cards) {
+                card.flip(); // turn the card over to see the value
+                if (!card.getValue().equals("A")) {
+                    valueBust += card.getPointValue();
+                    card.flip();
+                } else {
+                    valueBust += 1;
+                    card.flip();
+                }
+            }
+        }
+
+        if (valueBust != 0) {
+            value = valueBust;
+        }
         return value;
     }
 

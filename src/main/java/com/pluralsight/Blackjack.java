@@ -21,6 +21,8 @@ public class Blackjack {
             Hand playerHand = new Hand();
             playerHand.deal(standardDeck.deal());
             playerHand.deal(standardDeck.deal());
+            playerInput.setScore(playerHand.getValue());
+            playerInput.setHandSize(playerHand.getSize());
             playerHand.print();
             System.out.println("Score: " + playerHand.getValue() + "\n");
         }

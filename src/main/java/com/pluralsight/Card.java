@@ -50,6 +50,25 @@ public class Card {
         }
     }
 
+//    public int getPointValueOver21() {
+//        // only return the value if the card is face up
+//        if (isFaceUp) {
+//            // determine point value and return it
+//            switch (value) {
+//                case "A":
+//                    return 1;
+//                case "K":
+//                case "Q":
+//                case "J":
+//                    return 10;
+//                default:
+//                    return Integer.parseInt(value);
+//            }
+//        } else {
+//            return 0;
+//        }
+//    }
+
     public boolean isFaceUp() {
         return isFaceUp;
     }
